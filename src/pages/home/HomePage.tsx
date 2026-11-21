@@ -1,5 +1,5 @@
 import { m } from 'framer-motion'
-import { ArrowRight, BadgePercent, CalendarHeart, MapPin, ShieldCheck, Sparkles } from 'lucide-react'
+import { ArrowRight, CalendarHeart, KeyRound, MapPin, ShieldCheck, Wallet } from 'lucide-react'
 import { brand } from '@/config/brand'
 import { bookingConfig } from '@/config/booking'
 import { routes, site } from '@/config/site'
@@ -55,33 +55,41 @@ function Hero() {
         </m.p>
       </div>
 
-      <div className="container-page relative z-10 -mt-28 md:-mt-24">
+      <div className="container-page relative z-10 -mt-28 -mb-10 md:-mt-24 md:-mb-9">
         <m.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease, delay: 0.7 }} className="text-ink">
           <SearchBar />
         </m.div>
       </div>
-      <div className="h-10 bg-paper md:h-12" aria-hidden />
+      {/* White band starts at the panel midline, so the search panel straddles the photo edge. */}
+      <div className="h-20 bg-paper md:h-16" aria-hidden />
     </section>
   )
 }
 
 function TrustStrip({ fromPrice }: { fromPrice?: number }) {
+  const freeWindow = bookingConfig.cancellation.tiers[0].window.replace(/^More than/, 'Up to')
   const items = [
-    { icon: BadgePercent, text: fromPrice ? `Beds from ${formatPrice(fromPrice)} / night` : 'Beds and private rooms' },
-    { icon: ShieldCheck, text: bookingConfig.cancellation.summary },
-    { icon: CalendarHeart, text: 'Events most evenings' },
-    { icon: Sparkles, text: 'Women-only dorm available' },
+    { icon: Wallet, title: fromPrice ? `Beds from ${formatPrice(fromPrice)}` : 'Beds & private rooms', text: 'Per bed, per night. Taxes shown upfront' },
+    { icon: ShieldCheck, title: 'Free cancellation', text: freeWindow },
+    { icon: CalendarHeart, title: 'Events most evenings', text: 'Open mics, game nights and city walks' },
+    { icon: KeyRound, title: 'Women-only dorm', text: '6 beds with key-card access' },
   ]
   return (
-    <div className="container-page">
-      <ul className="no-scrollbar -mx-4 flex gap-6 overflow-x-auto px-4 py-2 text-sm text-muted sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-x-10 sm:px-0">
-        {items.map(({ icon: Icon, text }) => (
-          <li key={text} className="flex shrink-0 items-center gap-2">
-            <Icon className="size-4 text-accent-text" aria-hidden /> {text}
+    <section aria-label={`Why stay at ${brand.name}`} className="container-page pt-4 pb-2 md:pt-6">
+      <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-0 md:divide-x md:divide-line md:rounded-2xl md:border md:border-line">
+        {items.map(({ icon: Icon, title, text }) => (
+          <li key={title} className="flex flex-col gap-2.5 rounded-2xl border border-line p-3.5 sm:flex-row sm:items-start sm:gap-3 md:rounded-none md:border-0 md:px-6 md:py-5">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent/12 text-accent-text" aria-hidden>
+              <Icon className="size-[18px]" strokeWidth={1.9} />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-[0.9rem] leading-snug font-semibold sm:text-[0.95rem]">{title}</span>
+              <span className="mt-0.5 block text-[0.8rem] leading-snug text-muted sm:text-sm">{text}</span>
+            </span>
           </li>
         ))}
       </ul>
-    </div>
+    </section>
   )
 }
 

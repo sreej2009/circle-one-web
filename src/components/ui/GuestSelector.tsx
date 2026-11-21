@@ -3,6 +3,8 @@ import { Minus, Plus, Users } from 'lucide-react'
 import { cn, plural } from '@/lib/format'
 import { bookingConfig } from '@/config/booking'
 import { useDismiss } from '@/hooks/useUi'
+import { segmentButton } from '@/lib/styles'
+import { SearchSegment } from './SearchSegment'
 
 /** Accessible +/- number control. Reused for guests, beds and event seats. */
 export function Stepper({ value, onChange, min = 1, max, label, unit }: { value: number; onChange: (n: number) => void; min?: number; max: number; label: string; unit?: string }) {
@@ -49,18 +51,26 @@ export function GuestSelector({ value, onChange, error, appearance = 'field', cl
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={`${id}-panel`}
-        className={cn(
-          'flex w-full flex-col justify-center px-4 py-2.5 text-left',
-          appearance === 'field' && cn('rounded-xl border bg-white transition-colors hover:border-ink/40', error ? 'border-danger' : 'border-line', open && 'border-ink ring-4 ring-ink/5'),
-          appearance === 'bar' && 'py-1',
-        )}
+        aria-invalid={!!error || undefined}
+        aria-label={appearance === 'bar' ? `Guests: ${plural(value, 'guest')}` : undefined}
+        className={
+          appearance === 'bar'
+            ? segmentButton(open)
+            : cn('flex w-full flex-col justify-center rounded-xl border bg-white px-4 py-2.5 text-left transition-colors hover:border-ink/40', error ? 'border-danger' : 'border-line', open && 'border-ink ring-4 ring-ink/5')
+        }
       >
-        <span className="flex items-center gap-1.5 text-[0.7rem] font-semibold tracking-[0.12em] text-muted uppercase">
-          <Users className="size-3.5" aria-hidden /> Guests
-        </span>
-        <span className="text-[0.95rem] font-medium">{plural(value, 'guest')}</span>
+        {appearance === 'bar' ? (
+          <SearchSegment icon={<Users className="size-4" />} label="Guests" value={plural(value, 'guest')} placeholder="Add guests" invalid={!!error} />
+        ) : (
+          <>
+            <span className="flex items-center gap-1.5 text-[0.7rem] font-semibold tracking-[0.12em] text-muted uppercase">
+              <Users className="size-3.5" aria-hidden /> Guests
+            </span>
+            <span className="text-[0.95rem] font-medium">{plural(value, 'guest')}</span>
+          </>
+        )}
       </button>
-      {error && (
+      {error && appearance === 'field' && (
         <p role="alert" className="mt-1.5 text-[0.8rem] font-medium text-danger">
           {error}
         </p>

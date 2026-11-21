@@ -3,12 +3,14 @@ import { Check, MapPin } from 'lucide-react'
 import { staticDestinations } from '@/services/propertyService'
 import { useDismiss } from '@/hooks/useUi'
 import { cn } from '@/lib/format'
+import { segmentButton } from '@/lib/styles'
+import { SearchSegment } from '@/components/ui/SearchSegment'
 
 /**
  * Destination listbox. Only `active` destinations are selectable;
  * upcoming cities are visible as "Coming soon" so guests see the roadmap.
  */
-export function LocationPicker({ value, onChange, error }: { value: string; onChange: (slug: string) => void; error?: string }) {
+export function LocationPicker({ value, onChange, error, appearance = 'field' }: { value: string; onChange: (slug: string) => void; error?: string; appearance?: 'field' | 'bar' }) {
   const [open, setOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
   const ref = useRef<HTMLDivElement>(null)
@@ -54,18 +56,26 @@ export function LocationPicker({ value, onChange, error }: { value: string; onCh
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={`${id}-list`}
-        className={cn(
-          'flex w-full flex-col justify-center rounded-xl border bg-white px-4 py-2.5 text-left transition-colors hover:border-ink/40',
-          error ? 'border-danger' : 'border-line',
-          open && 'border-ink ring-4 ring-ink/5',
-        )}
+        aria-invalid={!!error || undefined}
+        aria-label={appearance === 'bar' ? `Location: ${selected?.city ?? 'not selected'}` : undefined}
+        className={
+          appearance === 'bar'
+            ? segmentButton(open)
+            : cn('flex w-full flex-col justify-center rounded-xl border bg-white px-4 py-2.5 text-left transition-colors hover:border-ink/40', error ? 'border-danger' : 'border-line', open && 'border-ink ring-4 ring-ink/5')
+        }
       >
-        <span className="flex items-center gap-1.5 text-[0.7rem] font-semibold tracking-[0.12em] text-muted uppercase">
-          <MapPin className="size-3.5" aria-hidden /> Location
-        </span>
-        <span className={cn('truncate text-[0.95rem] font-medium', !selected && 'text-subtle')}>{selected ? selected.city : 'Where to?'}</span>
+        {appearance === 'bar' ? (
+          <SearchSegment icon={<MapPin className="size-4" />} label="Location" value={selected?.city} placeholder="Where to?" invalid={!!error} />
+        ) : (
+          <>
+            <span className="flex items-center gap-1.5 text-[0.7rem] font-semibold tracking-[0.12em] text-muted uppercase">
+              <MapPin className="size-3.5" aria-hidden /> Location
+            </span>
+            <span className={cn('truncate text-[0.95rem] font-medium', !selected && 'text-muted')}>{selected ? selected.city : 'Where to?'}</span>
+          </>
+        )}
       </button>
-      {error && (
+      {error && appearance === 'field' && (
         <p role="alert" className="mt-1.5 text-[0.8rem] font-medium text-danger">
           {error}
         </p>

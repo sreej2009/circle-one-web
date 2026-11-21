@@ -1,3 +1,5 @@
+import { cn } from './format'
+
 /**
  * Shared layout recipes. On phones, card rows become swipeable snap
  * carousels (peeking the next card); from `sm` up they are regular grids.
@@ -15,3 +17,7 @@ export const coverSizes = {
   hero: '(max-width: 640px) 320vw, (max-width: 1024px) 180vw, 100vw',
   banner: '(max-width: 640px) 220vw, (max-width: 1024px) 130vw, 100vw',
 } as const
+
+/** Clickable area of one search-bar segment (location, dates, guests). */
+export const segmentButton = (open: boolean) =>
+  cn('flex min-h-14 w-full min-w-0 items-center rounded-xl px-3 py-2 text-left transition-colors md:px-4', open ? 'bg-sand' : 'hover:bg-sand/70')

@@ -1,5 +1,6 @@
 import { useCallback, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
-import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react'
+import { CalendarCheck2, CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react'
+import { SearchSegment } from './SearchSegment'
 import { addDays, compareISO, formatDay, formatMonth, nightsBetween, parseISODate, toISODate, todayISO } from '@/lib/dates'
 import { cn, plural } from '@/lib/format'
 import { bookingConfig } from '@/config/booking'
@@ -199,19 +200,35 @@ export function DatePicker({ value, onChange, errors, className, appearance = 'f
       onClick={() => (open ? setOpen(false) : openPicker())}
       aria-haspopup="dialog"
       aria-expanded={open}
-      aria-describedby={error ? `${id}-err` : undefined}
+      aria-describedby={error && appearance === 'field' ? `${id}-err` : undefined}
+      aria-invalid={!!error || undefined}
+      aria-label={appearance === 'bar' ? `Dates: ${value.checkIn ? formatDay(value.checkIn) : 'check-in not set'} to ${value.checkOut ? formatDay(value.checkOut) : 'check-out not set'}` : undefined}
       className={cn(
         'group grid w-full grid-cols-2 text-left',
         appearance === 'field' && cn('rounded-xl border bg-white transition-colors hover:border-ink/40', error ? 'border-danger' : 'border-line', open && 'border-ink ring-4 ring-ink/5'),
+        appearance === 'bar' && cn('rounded-xl transition-colors', open ? 'bg-sand' : 'hover:bg-sand/70'),
       )}
     >
-      {(['checkIn', 'checkOut'] as const).map((k, i) => (
-        <span key={k} className={cn('flex min-w-0 flex-col justify-center px-4 py-2.5', i === 1 && 'border-l border-line', appearance === 'bar' && 'py-1')}>
+      {appearance === 'bar'
+        ? (['checkIn', 'checkOut'] as const).map((k, i) => (
+            <span key={k} className={cn('relative flex min-h-14 min-w-0 items-center px-3 py-2 md:px-4', i === 1 && 'before:absolute before:inset-y-3 before:left-0 before:w-px before:bg-line')}>
+              <SearchSegment
+                icon={i === 0 ? <CalendarDays className="size-4" /> : <CalendarCheck2 className="size-4" />}
+                label={k === 'checkIn' ? 'Check-in' : 'Check-out'}
+                value={value[k] ? formatDay(value[k]) : undefined}
+                placeholder="Add date"
+                invalid={!!errors?.[k]}
+                meta={i === 1 && summary ? <span className="rounded-full bg-accent/15 px-1.5 py-0.5 text-[0.62rem] tracking-normal text-accent-text normal-case">{summary}</span> : undefined}
+              />
+            </span>
+          ))
+        : (['checkIn', 'checkOut'] as const).map((k, i) => (
+        <span key={k} className={cn('flex min-w-0 flex-col justify-center px-4 py-2.5', i === 1 && 'border-l border-line')}>
           <span className="flex items-center gap-1.5 text-[0.7rem] font-semibold tracking-[0.12em] text-muted uppercase">
             {i === 0 && <CalendarDays className="size-3.5" aria-hidden />}
             {k === 'checkIn' ? 'Check-in' : 'Check-out'}
           </span>
-          <span className={cn('truncate text-[0.95rem] font-medium', !value[k] && 'text-subtle')}>{value[k] ? formatDay(value[k]) : 'Add date'}</span>
+          <span className={cn('truncate text-[0.95rem] font-medium', !value[k] && 'text-muted')}>{value[k] ? formatDay(value[k]) : 'Add date'}</span>
         </span>
       ))}
     </button>
@@ -220,7 +237,7 @@ export function DatePicker({ value, onChange, errors, className, appearance = 'f
   return (
     <div ref={wrapRef} className={cn('relative min-w-0', className)}>
       {trigger}
-      {error && (
+      {error && appearance === 'field' && (
         <p id={`${id}-err`} role="alert" className="mt-1.5 text-[0.8rem] font-medium text-danger">
           {error}
         </p>

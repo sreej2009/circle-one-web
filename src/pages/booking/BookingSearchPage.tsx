@@ -125,9 +125,7 @@ export default function BookingSearchPage() {
         )}
       </p>
 
-      <div className="mt-6 rounded-2xl border border-line bg-white p-3 sm:p-4">
-        <SearchBar key={searchToParams(search)} variant="inline" initial={search} onSearch={onSearch} submitLabel={valid ? 'Update' : 'Search'} />
-      </div>
+      <SearchBar key={searchToParams(search)} className="mt-6" variant="inline" initial={search} onSearch={onSearch} submitLabel={valid ? 'Update' : 'Search'} />
 
       <div className="mt-10" aria-live="polite" aria-busy={loading}>
         {!valid ? (
