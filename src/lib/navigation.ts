@@ -4,7 +4,6 @@
  * nothing here is stored.
  */
 import {
-  BedDouble,
   CalendarCheck2,
   CalendarDays,
   CalendarHeart,
@@ -12,6 +11,7 @@ import {
   Info,
   LogIn,
   Mail,
+  MapPin,
   UserRound,
   type LucideIcon,
 } from 'lucide-react'
@@ -42,7 +42,7 @@ export const isCheckoutPath = (pathname: string) => CHECKOUT_PATHS.includes(path
 export function primaryNavItems(authenticated: boolean): NavItem[] {
   return [
     { id: 'home', label: 'Home', to: routes.home, icon: House },
-    { id: 'stay', label: 'Stay', to: routes.property(), icon: BedDouble },
+    { id: 'stay', label: 'Locations', to: routes.locations, icon: MapPin },
     { id: 'events', label: 'Events', to: routes.events, icon: CalendarDays },
     authenticated
       ? { id: 'bookings', label: 'My Bookings', to: routes.accountBookings, icon: CalendarCheck2 }

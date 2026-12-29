@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react'
-import { ArrowRight, Briefcase, CalendarHeart, Compass, MapPin, Navigation, Train, Trees, UtensilsCrossed, UsersRound } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, CalendarHeart, Compass, MapPin, Navigation, Train, Trees, UtensilsCrossed, UsersRound } from 'lucide-react'
+import { routes } from '@/config/site'
 import { media } from '@/data/media'
 import { cn } from '@/lib/format'
 import type { Property } from '@/types'
 import { ButtonLink } from '@/components/ui/Button'
 import { Img } from '@/components/ui/Img'
 import { Reveal, Stagger, StaggerItem } from '@/components/ui/Motion'
-import { carousel, coverSizes } from '@/lib/styles'
+import { coverSizes } from '@/lib/styles'
 import { SectionHeading } from '@/components/ui/Typography'
 
 /* -------------------------------- CTASection -------------------------------- */
@@ -52,46 +54,54 @@ export function CTASection({
 
 /* ----------------------------- CommunitySection ----------------------------- */
 
-const pillars = [
-  { icon: UsersRound, title: 'Meet people', text: 'A lounge where you’ll actually talk to people, not just nod at them on the way to the shower.', image: media.meetPeople },
-  { icon: Briefcase, title: 'Work together', text: 'Fast Wi-Fi, good desks and co-working mornings for remote workers and founders.', image: media.workTogether },
-  { icon: Compass, title: 'Explore the city', text: 'City walks, food trails and weekend trips to the Nilgiris, planned with people who live here.', image: media.explore },
-  { icon: CalendarHeart, title: 'Join events', text: 'Open mics, game nights and community dinners. Something on most evenings.', image: media.joinEvents },
+const highlights = [
+  { icon: UsersRound, title: 'Meet', text: 'Common areas and events that make conversation easy.' },
+  { icon: Compass, title: 'Explore', text: 'Coimbatore, the Nilgiris and the Western Ghats, with people to go with.' },
+  { icon: CalendarHeart, title: 'Connect', text: 'Open mics, walks, workshops and long dinners at one table.' },
 ]
 
+/** Editorial community block: one strong image pair, one statement, three short highlights. */
 export function CommunitySection({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
   const dark = tone === 'dark'
   return (
-    <section className={cn('py-20 sm:py-28', dark ? 'on-dark bg-ink text-white' : 'bg-sand')} aria-labelledby="community-heading">
-      <div className="container-page">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-end">
+    <section className={cn('overflow-hidden py-20 sm:py-28', dark ? 'on-dark bg-ink text-white' : 'bg-sand')} aria-labelledby="community-heading">
+      <div className="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <Reveal className="relative pb-10 sm:pb-14 lg:pb-0">
+          <div className="aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[5/4] lg:aspect-[4/5]">
+            <Img image={media.meetPeople} width={1100} sizes="(min-width: 1024px) 45vw, 100vw" />
+          </div>
+          <div className={cn('absolute right-0 bottom-0 w-[42%] overflow-hidden rounded-2xl border-[6px] lg:-right-8 lg:-bottom-8', dark ? 'border-ink' : 'border-sand')}>
+            <div className="aspect-[3/4]">
+              <Img image={media.explore} aspect={3 / 4} width={500} sizes="(min-width: 1024px) 20vw, 42vw" />
+            </div>
+          </div>
+        </Reveal>
+
+        <div>
           <Reveal>
             <p className={dark ? 'eyebrow-light' : 'eyebrow'}>The Circle</p>
-            <h2 id="community-heading" className={cn('mt-3 text-[2.5rem] leading-[1] font-semibold sm:text-6xl lg:text-7xl', dark && 'text-white')}>
-              More than a bed.
-              <br />
-              <span className="serif-accent text-accent">It’s a community.</span>
+            <h2 id="community-heading" className={cn('mt-4 text-[2.75rem] leading-[0.98] font-semibold sm:text-6xl lg:text-7xl', dark && 'text-white')}>
+              More than <span className="serif-accent text-accent">a bed.</span>
             </h2>
+            <p className={cn('mt-5 max-w-md text-lg leading-relaxed', dark ? 'text-white/70' : 'text-muted')}>A place to stay, meet people and experience the city together.</p>
           </Reveal>
+          <Stagger className={cn('mt-10 divide-y border-y', dark ? 'divide-white/10 border-white/10' : 'divide-line border-line')}>
+            {highlights.map(({ icon: Icon, title, text }) => (
+              <StaggerItem key={title} className="flex items-start gap-4 py-5">
+                <Icon className={cn('mt-1 size-5 shrink-0', dark ? 'text-accent' : 'text-accent-text')} strokeWidth={1.8} aria-hidden />
+                <div>
+                  <h3 className={cn('font-sans text-lg font-semibold', dark && 'text-white')}>{title}</h3>
+                  <p className={cn('mt-1 leading-relaxed', dark ? 'text-white/65' : 'text-muted')}>{text}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
           <Reveal delay={0.1}>
-            <p className={cn('max-w-lg text-lg leading-relaxed lg:justify-self-end', dark ? 'text-white/70' : 'text-muted')}>
-              Most people book Circle One for the price and the location. They tend to come back because of the people they met here. We plan the spaces and the evenings with that in mind.
-            </p>
+            <Link to={routes.events} className={cn('mt-8 inline-flex items-center gap-1.5 font-semibold underline underline-offset-4 transition-colors', dark ? 'decoration-white/30 hover:decoration-accent' : 'decoration-ink/25 hover:decoration-accent')}>
+              See what’s on <ArrowRight className="size-4" aria-hidden />
+            </Link>
           </Reveal>
         </div>
-        <Stagger className={`mt-14 ${carousel.track} sm:grid-cols-2 lg:grid-cols-4`}>
-          {pillars.map(({ icon: Icon, title, text, image }) => (
-            <StaggerItem key={title} className={`${carousel.item} group relative isolate flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-2xl p-5 text-white sm:aspect-[4/5]`}>
-              <Img image={image} decorative aspect={3 / 4} width={640} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 85vw" className="absolute inset-0 -z-10 transition-transform duration-700 group-hover:scale-105" />
-              <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/35 to-transparent" aria-hidden />
-              <span className="mb-auto grid size-11 place-items-center rounded-full bg-white/15 backdrop-blur-sm transition-colors group-hover:bg-accent group-hover:text-ink">
-                <Icon className="size-5" aria-hidden />
-              </span>
-              <h3 className="text-2xl font-semibold text-white">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/80">{text}</p>
-            </StaggerItem>
-          ))}
-        </Stagger>
       </div>
     </section>
   )

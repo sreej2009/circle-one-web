@@ -52,6 +52,14 @@ export interface Destination {
   city: string
   state: string
   status: PropertyStatus
+  /** Region or neighbourhood line shown under the name. */
+  area: string
+  blurb: string
+  image: ImageAsset
+  /** Required for Creative Commons photos; shown on the locations page. */
+  imageCredit?: { author: string; source: string; license: string; licenseUrl: string }
+  /** Approximate road distance from the Coimbatore house. */
+  roadKm?: number
 }
 
 export interface FAQ {
@@ -73,8 +81,6 @@ export interface Property {
   address: { line1: string; area: string; city: string; state: string; pincode: string }
   geo: { lat: number; lng: number }
   contact: { phone: string; email: string; whatsapp: string }
-  /** `isPlaceholder` stays true until real reviews are integrated. */
-  rating: { score: number; count: number; source: string; isPlaceholder: boolean }
   checkInTime: string
   checkOutTime: string
   images: ImageAsset[]

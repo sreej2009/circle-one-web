@@ -74,7 +74,7 @@ export const events: CircleEvent[] = [
       'Every week the lounge turns into a games café. We bring out the shelf: strategy games, party games and the house carrom board, and set up tables for all levels.',
       'It’s a good way to get to know people without much small talk. Come alone and you’ll be on a team within a few minutes.',
     ],
-    whatToExpect: ['30+ games from quick party games to strategy', 'House carrom tournament', 'Snacks available to order', 'Hosts who can teach any game'],
+    whatToExpect: ['Party games and strategy games', 'A carrom board for anyone who wants a match', 'Hosts who can teach any game'],
     price: 0,
     capacity: 40,
     spotsLeft: 22,
@@ -142,7 +142,7 @@ export const events: CircleEvent[] = [
     capacity: 50,
     spotsLeft: 31,
     host: { name: 'Circle One Community Team', role: 'Hosts' },
-    goodToKnow: ['Doors open 6:30 PM', 'Free for in-house guests (register to reserve a seat)'],
+    goodToKnow: ['Doors open 6:30 PM'],
     openToPublic: true,
   },
   {
@@ -163,7 +163,7 @@ export const events: CircleEvent[] = [
     capacity: 25,
     spotsLeft: 12,
     host: { name: 'Circle One Community Team', role: 'Hosts' },
-    goodToKnow: ['Bring your laptop and charger', 'Free for in-house guests'],
+    goodToKnow: ['Bring your laptop and charger'],
     openToPublic: true,
   },
   {

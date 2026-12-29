@@ -124,11 +124,20 @@
   .container-page {
     @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8;
   }
+  .eyebrow,
+  .eyebrow-light {
+    @apply inline-flex items-center gap-2 text-[0.72rem] font-semibold tracking-[0.18em] uppercase;
+  }
   .eyebrow {
-    @apply text-[0.72rem] font-semibold tracking-[0.18em] text-accent-text uppercase;
+    @apply text-muted;
   }
   .eyebrow-light {
-    @apply text-[0.72rem] font-semibold tracking-[0.18em] text-white/80 uppercase;
+    @apply text-white/75;
+  }
+  .eyebrow::before,
+  .eyebrow-light::before {
+    content: '';
+    @apply size-1.5 shrink-0 rounded-full bg-accent;
   }
   .serif-accent {
     @apply font-serif font-normal italic;

@@ -1,13 +1,13 @@
 import type { Amenity, AmenityId } from '@/types'
 
 export const amenities: Record<AmenityId, Amenity> = {
-  wifi: { id: 'wifi', label: 'High-speed Wi-Fi', description: 'Fibre broadband across rooms and common areas', icon: 'wifi' },
-  lockers: { id: 'lockers', label: 'Personal lockers', description: 'A secure locker for every bed — bring a padlock or buy one at the desk', icon: 'lock' },
-  'reading-lights': { id: 'reading-lights', label: 'Reading lights', description: 'Your own light so you never wake the bunk below', icon: 'lamp' },
-  'attached-washroom': { id: 'attached-washroom', label: 'Attached washroom', description: 'Washrooms inside or next to every room, cleaned daily', icon: 'bath' },
-  'air-conditioning': { id: 'air-conditioning', label: 'Air conditioning', description: 'Climate-controlled rooms for Coimbatore afternoons', icon: 'snowflake' },
-  'common-areas': { id: 'common-areas', label: 'Common lounge', description: 'Sofas, board games and a book swap shelf', icon: 'sofa' },
-  'community-spaces': { id: 'community-spaces', label: 'Community spaces', description: 'Event space for open mics, workshops and movie nights', icon: 'users' },
+  wifi: { id: 'wifi', label: 'Wi-Fi', description: 'Across rooms and common areas', icon: 'wifi' },
+  lockers: { id: 'lockers', label: 'Lockers', description: 'A personal locker for every bed', icon: 'lock' },
+  'reading-lights': { id: 'reading-lights', label: 'Reading lights', description: 'Your own light at every bed', icon: 'lamp' },
+  'attached-washroom': { id: 'attached-washroom', label: 'Attached washroom', description: 'Washrooms attached to the rooms', icon: 'bath' },
+  'air-conditioning': { id: 'air-conditioning', label: 'Air conditioning', description: 'In AC dorms and private rooms', icon: 'snowflake' },
+  'common-areas': { id: 'common-areas', label: 'Common areas', description: 'Shared spaces to relax and meet people', icon: 'sofa' },
+  'community-spaces': { id: 'community-spaces', label: 'Community spaces', description: 'Room for events, workshops and get-togethers', icon: 'users' },
   'charging-points': { id: 'charging-points', label: 'Charging points', description: 'Power socket and USB at every bed', icon: 'plug' },
   linen: { id: 'linen', label: 'Fresh linen', description: 'Clean sheets, pillow and blanket included', icon: 'bed' },
   'hot-water': { id: 'hot-water', label: '24×7 hot water', description: 'Hot showers any time of day', icon: 'droplets' },
@@ -18,10 +18,11 @@ export const amenities: Record<AmenityId, Amenity> = {
   fan: { id: 'fan', label: 'Ceiling fans', description: 'Fans and cross-ventilation in every room', icon: 'fan' },
   'privacy-curtains': { id: 'privacy-curtains', label: 'Privacy curtains', description: 'Pull a curtain and your bunk becomes a pod', icon: 'curtains' },
   laundry: { id: 'laundry', label: 'Laundry service', description: 'Wash-and-fold on request (chargeable)', icon: 'shirt' },
-  'female-only': { id: 'female-only', label: 'Female-only access', description: 'Room access restricted to female guests', icon: 'shieldCheck' },
+  'female-only': { id: 'female-only', label: 'Women only', description: 'Reserved for female guests', icon: 'shieldCheck' },
 }
 
-/** The seven amenities highlighted on the homepage and property page. */
+/** The seven amenities from the Circle One brief; shown on the homepage and property page.
+ * Other entries above are available for when the property confirms them. */
 export const featuredAmenityIds: AmenityId[] = [
   'wifi',
   'lockers',

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { m } from 'framer-motion'
 import { ArrowRight, CalendarHeart, KeyRound, MapPin, ShieldCheck, Wallet } from 'lucide-react'
 import { brand } from '@/config/brand'
@@ -15,11 +16,12 @@ import { EventCard } from '@/components/cards/EventCard'
 import { RoomCard } from '@/components/cards/RoomCard'
 import { AmenityItem } from '@/components/ui/AmenityItem'
 import { ButtonLink } from '@/components/ui/Button'
-import { ErrorState, LoadingState, Rating } from '@/components/ui/Feedback'
+import { ErrorState, LoadingState } from '@/components/ui/Feedback'
 import { Img } from '@/components/ui/Img'
 import { Reveal, Stagger, StaggerItem } from '@/components/ui/Motion'
 import { SectionHeading } from '@/components/ui/Typography'
 import { carousel, coverSizes } from '@/lib/styles'
+import { LocationPanels } from '@/components/sections/LocationPanels'
 import { CommunitySection, CTASection, ViewAllLink } from '@/components/sections/Sections'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -38,7 +40,7 @@ function Hero() {
 
       <div className="container-page flex min-h-[640px] flex-col justify-end pt-[calc(var(--nav-h)+3rem)] pb-36 sm:min-h-[720px] md:pb-40 lg:min-h-[min(92vh,860px)]">
         <m.p className="eyebrow-light mb-5 inline-flex items-center gap-2" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease, delay: 0.1 }}>
-          <span className="size-1.5 rounded-full bg-accent" aria-hidden /> Social hostel · Now open in Coimbatore
+          Social hostel · Now open in Coimbatore
         </m.p>
         <h1 id="hero-heading" className="max-w-4xl text-[3.4rem] leading-[0.92] font-semibold tracking-[-0.035em] text-white sm:text-7xl lg:text-[6.5rem]">
           {[a, b].map((word, i) => (
@@ -93,6 +95,32 @@ function TrustStrip({ fromPrice }: { fromPrice?: number }) {
   )
 }
 
+function LocationsSection({ fromPrice }: { fromPrice?: number }) {
+  return (
+    <section className="container-page pt-20 sm:pt-28" aria-labelledby="locations-heading">
+      <Reveal>
+        <SectionHeading
+          id="locations-heading"
+          title={
+            <>
+              Start in Coimbatore. <span className="serif-accent text-accent-text">The hills are next.</span>
+            </>
+          }
+          action={<ViewAllLink to={routes.locations}>All locations</ViewAllLink>}
+        />
+      </Reveal>
+      <Reveal delay={0.1} className="mt-10 sm:mt-12">
+        <LocationPanels fromPrice={fromPrice} />
+        <p className="mt-3 text-right text-xs text-muted">
+          <Link to={`${routes.locations}#photo-credits`} className="underline underline-offset-2 hover:text-ink">
+            Photo credits
+          </Link>
+        </p>
+      </Reveal>
+    </section>
+  )
+}
+
 function PropertyIntro() {
   const { data: property } = useAsync(() => propertyService.getProperty(site.primaryPropertySlug), [])
   const highlights = getAmenities(['wifi', 'lockers', 'attached-washroom', 'community-spaces'])
@@ -130,7 +158,6 @@ function PropertyIntro() {
                 <MapPin className="size-4 text-accent-text" aria-hidden />
                 {property ? `${property.address.area}, ${property.city}` : 'Coimbatore, Tamil Nadu'}
               </span>
-              {property && <Rating score={property.rating.score} isPlaceholder={property.rating.isPlaceholder} />}
             </div>
             <ul className="mt-8 grid gap-5 sm:grid-cols-2">
               {highlights.map((a) => (
@@ -312,6 +339,7 @@ export default function HomePage() {
     <>
       <Hero />
       <TrustStrip fromPrice={fromPrice} />
+      <LocationsSection fromPrice={fromPrice} />
       <PropertyIntro />
       <RoomsSection />
       <AmenitiesSection />

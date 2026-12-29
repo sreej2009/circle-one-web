@@ -78,7 +78,7 @@ export default function AboutPage() {
             ['4', 'Ways to stay, from dorm beds to private rooms'],
             ['30+', 'Board games on the lounge shelf'],
             ['5+', 'Events at the house every week'],
-            [String(next.length), 'New cities on the roadmap'],
+            [String(next.length), 'New places on the roadmap'],
           ].map(([n, label]) => (
             <div key={label} className="bg-white p-6 sm:p-8">
               <dt className="sr-only">{label}</dt>
@@ -94,7 +94,7 @@ export default function AboutPage() {
           <div>
             <p className="eyebrow">What’s next</p>
             <h3 className="mt-3 text-3xl font-semibold sm:text-4xl">Coimbatore is the first stop.</h3>
-            <p className="mt-4 text-lg leading-relaxed text-muted">We’re looking at the cities guests ask us about most. These are next on the list:</p>
+            <p className="mt-4 text-lg leading-relaxed text-muted">These are next on the list:</p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {next.map((d) => (
                 <li key={d.slug} className="rounded-full border border-line px-4 py-2 font-medium">

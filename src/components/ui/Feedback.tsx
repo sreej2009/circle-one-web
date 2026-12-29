@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Loader2, Star } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 import { cn } from '@/lib/format'
 
 /* ------------------------------ LoadingState ------------------------------ */
@@ -67,20 +67,5 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
         )
       }
     />
-  )
-}
-
-/* --------------------------------- Rating --------------------------------- */
-
-export function Rating({ score, count, isPlaceholder, tone = 'dark', className }: { score: number; count?: number; isPlaceholder?: boolean; tone?: 'dark' | 'light'; className?: string }) {
-  return (
-    <span className={cn('inline-flex items-center gap-1.5 text-sm', className)}>
-      <Star className={cn('size-4 fill-current', tone === 'light' ? 'text-white' : 'text-accent')} aria-hidden />
-      <span className="font-semibold">{score.toFixed(1)}</span>
-      <span className={tone === 'light' ? 'text-white/75' : 'text-muted'}>
-        {isPlaceholder ? '· New on Circle One' : count ? `· ${count} reviews` : ''}
-      </span>
-      <span className="sr-only">{`Rated ${score} out of 5`}</span>
-    </span>
   )
 }

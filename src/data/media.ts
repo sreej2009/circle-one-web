@@ -32,6 +32,7 @@ export const media = {
   van: img('1561361513-2d000a50f0dc', 'Vintage camper van parked by the sea'),
   journal: img('1452421822248-d4c2b47f0c81', 'Travel journal, camera and map on a wooden table'),
   hills: img('1469474968028-56623f02e42e', 'Sunlit hills and valleys at golden hour'),
+  keralaBackwaters: img('1602216056096-3b40cc0c9944', 'Houseboat on a palm-lined Kerala backwater'),
   temple: img('1582510003544-4d00b7f74220', 'South Indian temple gopuram against an evening sky'),
   friendsSunset: img('1511632765486-a01980e01a18', 'Friends with arms around each other watching the sunset'),
   map: img('1488646953014-85cb44e25828', 'Map, backpack and travel essentials laid out for a trip'),

@@ -15,8 +15,8 @@ export default function NotFoundPage({ title = 'This page wandered off', message
           <ButtonLink to={routes.home} variant="dark" iconLeft={<ArrowLeft className="size-4" aria-hidden />}>
             Back to home
           </ButtonLink>
-          <ButtonLink to={routes.property()} variant="outline">
-            See the property
+          <ButtonLink to={routes.locations} variant="outline">
+            See our locations
           </ButtonLink>
         </div>
       </div>

@@ -4,11 +4,12 @@ import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion'
 import { AuthProvider } from '@/context/AuthContext'
 import { BookingProvider } from '@/context/BookingContext'
 import { ToastProvider } from '@/context/ToastContext'
+import ErrorPage from '@/pages/ErrorPage'
 import { SiteLayout } from '@/components/layout/SiteLayout'
-import { site } from '@/config/site'
 
 // Route-level code splitting: each page ships as its own chunk.
 const HomePage = lazy(() => import('@/pages/home/HomePage'))
+const LocationsPage = lazy(() => import('@/pages/stay/LocationsPage'))
 const PropertyPage = lazy(() => import('@/pages/stay/PropertyPage'))
 const RoomsPage = lazy(() => import('@/pages/stay/RoomsPage'))
 const RoomDetailsPage = lazy(() => import('@/pages/stay/RoomDetailsPage'))
@@ -36,9 +37,10 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 const router = createBrowserRouter([
   {
     element: <SiteLayout />,
+    errorElement: <ErrorPage />,
     children: [
       { path: '/', element: <HomePage /> },
-      { path: '/stay', element: <Navigate to={`/stay/${site.primaryPropertySlug}`} replace /> },
+      { path: '/stay', element: <LocationsPage /> },
       { path: '/stay/:propertySlug', element: <PropertyPage /> },
       { path: '/stay/:propertySlug/rooms', element: <RoomsPage /> },
       { path: '/stay/:propertySlug/rooms/:roomId', element: <RoomDetailsPage /> },
@@ -66,6 +68,7 @@ const router = createBrowserRouter([
   {
     // Focused checkout shell: no marketing footer, minimal distractions.
     element: <SiteLayout footer={false} />,
+    errorElement: <ErrorPage />,
     children: [
       {
         path: '/booking',

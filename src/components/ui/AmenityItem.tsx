@@ -49,7 +49,17 @@ export function AmenityIcon({ icon, className }: { icon: string; className?: str
   return <Icon className={cn('size-5', className)} strokeWidth={1.75} aria-hidden />
 }
 
-export function AmenityItem({ amenity, variant = 'row', tone = 'dark' }: { amenity: Amenity; variant?: 'row' | 'tile' | 'chip'; tone?: 'dark' | 'light' }) {
+export function AmenityItem({ amenity, variant = 'row', tone = 'dark' }: { amenity: Amenity; variant?: 'row' | 'tile' | 'chip' | 'compact'; tone?: 'dark' | 'light' }) {
+  if (variant === 'compact') {
+    return (
+      <div className="flex items-center gap-3">
+        <span className={cn('grid size-10 shrink-0 place-items-center rounded-xl', tone === 'light' ? 'bg-white/10 text-white' : 'bg-sand text-ink')}>
+          <AmenityIcon icon={amenity.icon} className="size-[18px]" />
+        </span>
+        <span className="text-[0.95rem] font-medium">{amenity.label}</span>
+      </div>
+    )
+  }
   if (variant === 'chip') {
     return (
       <span className={cn('inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium', tone === 'light' ? 'border-white/25 text-white' : 'border-line text-muted')}>

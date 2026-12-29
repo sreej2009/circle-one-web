@@ -7,6 +7,7 @@ export interface NavItem {
 
 export const routes = {
   home: '/',
+  locations: '/stay',
   property: (slug = 'coimbatore') => `/stay/${slug}`,
   rooms: (slug = 'coimbatore') => `/stay/${slug}/rooms`,
   room: (roomId: string, slug = 'coimbatore') => `/stay/${slug}/rooms/${roomId}`,
@@ -33,29 +34,16 @@ export const site = {
   /** Slug of the property featured on the homepage and in the main nav. */
   primaryPropertySlug: 'coimbatore',
   mainNav: [
-    { label: 'Stay', to: routes.property() },
+    { label: 'Locations', to: routes.locations },
     { label: 'Events', to: routes.events },
     { label: 'About', to: routes.about },
     { label: 'Contact', to: routes.contact },
   ] satisfies NavItem[],
-  footerNav: {
-    explore: [
-      { label: brand.propertyName, to: routes.property() },
-      { label: 'Rooms & dorms', to: routes.rooms() },
-      { label: 'Events', to: routes.events },
-      { label: 'Book a stay', to: routes.bookingSearch },
-    ],
-    company: [
-      { label: 'About', to: routes.about },
-      { label: 'Contact', to: routes.contact },
-      { label: 'My account', to: routes.account },
-    ],
-    policies: [
-      { label: 'Privacy Policy', to: routes.privacy },
-      { label: 'Terms & Conditions', to: routes.terms },
-      { label: 'Cancellation & Refunds', to: routes.cancellation },
-    ],
-  },
+  footerPolicies: [
+    { label: 'Privacy', to: routes.privacy },
+    { label: 'Terms', to: routes.terms },
+    { label: 'Cancellation', to: routes.cancellation },
+  ] satisfies NavItem[],
   defaultSeo: {
     title: `${brand.name} | ${brand.tagline}`,
     description:

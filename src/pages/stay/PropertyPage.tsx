@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { Check, Clock, MapPin, Share2 } from 'lucide-react'
 import { brand } from '@/config/brand'
@@ -8,6 +8,7 @@ import { getAmenities } from '@/data/amenities'
 import { useToast } from '@/context/ToastContext'
 import { useAsync } from '@/hooks/useAsync'
 import { useSeo } from '@/hooks/useSeo'
+import { useActiveSection } from '@/hooks/useUi'
 import { eventService } from '@/services/eventService'
 import { propertyService } from '@/services/propertyService'
 import type { Property, Room } from '@/types'
@@ -19,12 +20,12 @@ import { ImageGallery } from '@/components/media/ImageGallery'
 import { Accordion } from '@/components/ui/Accordion'
 import { AmenityItem } from '@/components/ui/AmenityItem'
 import { Button } from '@/components/ui/Button'
-import { LoadingState, Rating } from '@/components/ui/Feedback'
+import { LoadingState } from '@/components/ui/Feedback'
 import { Drawer } from '@/components/ui/Modal'
 import { Reveal, Stagger, StaggerItem } from '@/components/ui/Motion'
 import { Breadcrumb, SectionHeading } from '@/components/ui/Typography'
 import { CommunitySection, CTASection, LocationSection, ViewAllLink } from '@/components/sections/Sections'
-import { formatPrice } from '@/lib/format'
+import { cn, formatPrice } from '@/lib/format'
 import { carousel } from '@/lib/styles'
 import NotFoundPage from '../NotFoundPage'
 
@@ -36,6 +37,7 @@ const sections = [
   { id: 'location', label: 'Location' },
   { id: 'faq', label: 'FAQ' },
 ]
+const sectionIds = sections.map((s) => s.id)
 
 function hostelJsonLd(p: Property, rooms: Room[]) {
   return {
@@ -76,6 +78,14 @@ export default function PropertyPage() {
     jsonLd: property && data ? hostelJsonLd(property, data.rooms) : undefined,
   })
 
+  const activeSection = useActiveSection(sectionIds, !loading && !!property)
+  const tabsRef = useRef<HTMLDivElement>(null)
+  // Keep the current tab in view on phones, where the tab row scrolls sideways.
+  useEffect(() => {
+    const tab = tabsRef.current?.querySelector<HTMLElement>('[aria-current]')
+    if (tab) tabsRef.current?.scrollTo({ left: tab.offsetLeft - 16, behavior: 'smooth' })
+  }, [activeSection])
+
   if (loading) return <LoadingState label="Loading property" className="pt-[var(--nav-h)]" />
   if (!property || !data) return <NotFoundPage title="We’re not there yet" message="This Circle One location isn’t open yet. Coimbatore is taking bookings now." />
 
@@ -98,7 +108,7 @@ export default function PropertyPage() {
   return (
     <div className="pb-24 md:pb-0">
       <div className="container-page pt-[calc(var(--nav-h)+1.25rem)]">
-        <Breadcrumb items={[{ label: 'Home', to: routes.home }, { label: 'Stay', to: routes.property() }, { label: property.city }]} />
+        <Breadcrumb items={[{ label: 'Home', to: routes.home }, { label: 'Locations', to: routes.locations }, { label: property.city }]} />
         <div className="mt-4 mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h1 className="text-4xl leading-none font-semibold sm:text-5xl lg:text-6xl">{property.name}</h1>
@@ -106,7 +116,6 @@ export default function PropertyPage() {
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="size-4 text-accent-text" aria-hidden /> {property.city}, {property.state}
               </span>
-              <Rating score={property.rating.score} isPlaceholder={property.rating.isPlaceholder} />
               <span className="inline-flex items-center gap-1.5 text-muted">
                 <Clock className="size-4" aria-hidden /> Check-in {property.checkInTime} · Check-out {property.checkOutTime}
               </span>
@@ -121,9 +130,14 @@ export default function PropertyPage() {
 
       {/* In-page navigation */}
       <nav aria-label="Property sections" className="sticky top-[var(--nav-h)] z-30 mt-8 border-b border-line bg-white/95 backdrop-blur">
-        <div className="container-page no-scrollbar flex gap-1 overflow-x-auto">
+        <div ref={tabsRef} className="container-page no-scrollbar flex gap-1 overflow-x-auto">
           {sections.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="shrink-0 border-b-2 border-transparent px-3 py-3.5 text-sm font-medium text-muted transition-colors hover:border-ink hover:text-ink">
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              aria-current={activeSection === s.id ? 'location' : undefined}
+              className={cn('shrink-0 border-b-2 px-3 py-3.5 text-sm font-medium transition-colors', activeSection === s.id ? 'border-accent text-ink' : 'border-transparent text-muted hover:border-ink/30 hover:text-ink')}
+            >
               {s.label}
             </a>
           ))}
@@ -131,7 +145,7 @@ export default function PropertyPage() {
       </nav>
 
       <div className="container-page grid grid-cols-[minmax(0,1fr)] gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16 lg:py-16">
-        <div className="min-w-0 space-y-20">
+        <div className="min-w-0 space-y-20 [&>section]:scroll-mt-14">
           <section id="overview" aria-labelledby="overview-heading">
             <p className="eyebrow">About the property</p>
             <h2 id="overview-heading" className="mt-3 text-3xl leading-tight font-semibold sm:text-4xl">

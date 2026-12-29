@@ -7,7 +7,7 @@ export type ButtonVariant = 'primary' | 'dark' | 'outline' | 'ghost' | 'light' |
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[background-color,color,border-color,transform,box-shadow] duration-200 select-none disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]'
+  'inline-flex items-center justify-center gap-2 rounded-xl font-semibold whitespace-nowrap transition-[background-color,color,border-color,transform,box-shadow] duration-200 select-none disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]'
 
 const variants: Record<ButtonVariant, string> = {
   // Ink text on orange keeps WCAG AA contrast while staying on-brand.

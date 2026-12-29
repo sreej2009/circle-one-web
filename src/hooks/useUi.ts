@@ -43,6 +43,31 @@ export function useCountdown(deadline: number): number {
   return Math.max(0, Math.ceil((deadline - now) / 1000))
 }
 
+/** Id of the page section currently crossing the upper-middle of the viewport. */
+export function useActiveSection(ids: readonly string[], ready = true): string | undefined {
+  const [active, setActive] = useState<string>()
+  const key = ids.join(',')
+  useEffect(() => {
+    if (!ready) return
+    const order = key.split(',')
+    const visible = new Set<string>()
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)))
+        const current = order.find((id) => visible.has(id))
+        if (current) setActive(current)
+      },
+      { rootMargin: '-30% 0px -65% 0px' },
+    )
+    order.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+    return () => observer.disconnect()
+  }, [key, ready])
+  return active
+}
+
 export function useScrolled(threshold = 8): boolean {
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
