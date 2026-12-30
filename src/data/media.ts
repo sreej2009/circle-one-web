@@ -8,8 +8,13 @@ import type { ImageAsset } from '@/types'
 
 const img = (id: string, alt: string): ImageAsset => ({ src: unsplash(id), alt })
 
+/** A photo stored in /public/locations. */
+export const localImage = (file: string, alt: string): ImageAsset => ({ src: `${import.meta.env.BASE_URL}locations/${file}`, alt })
+
 export const media = {
   hero: img('1529156069898-49953e39b3ac', 'A group of friends sitting together with arms around each other, looking out at the hills'),
+  heroKodaikanal: localImage('kodaikanal-hero.webp', 'Terraced fields below a hill village near Kodaikanal'),
+  heroOoty: localImage('ooty-hero.webp', 'Rows of tea bushes running up to tall trees near Ooty'),
   dormWood: img('1520277739336-7bf67edfa768', 'Wooden bunk beds with privacy curtains and fresh linen in a dorm'),
   dormWindow: img('1555854877-bab0e564b8d5', 'Metal bunk bed beside a large window with folded towels and a pedestal fan'),
   dormBright: img('1595576508898-0ad5c879a061', 'Bright shared room with beds in a row and teal accents'),

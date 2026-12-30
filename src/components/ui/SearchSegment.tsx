@@ -23,7 +23,7 @@ export function SearchSegment({
 }) {
   return (
     <span className="flex min-w-0 flex-1 items-center gap-3">
-      <span className={cn('grid size-9 shrink-0 place-items-center rounded-full transition-colors', invalid ? 'bg-danger-soft text-danger' : 'bg-sand text-ink')} aria-hidden>
+      <span className={cn('grid size-9 shrink-0 place-items-center rounded-full transition-colors md:max-lg:hidden', invalid ? 'bg-danger-soft text-danger' : 'bg-sand text-ink')} aria-hidden>
         {icon}
       </span>
       <span className="min-w-0 flex-1">

@@ -5,10 +5,8 @@
  */
 import { brand } from '@/config/brand'
 import { bookingConfig } from '@/config/booking'
-import type { Destination, ImageAsset, Property } from '@/types'
-import { media } from './media'
-
-const localImage = (file: string, alt: string): ImageAsset => ({ src: `${import.meta.env.BASE_URL}locations/${file}`, alt })
+import type { Destination, Property } from '@/types'
+import { localImage, media } from './media'
 
 /** Open house first, then upcoming ones. Upcoming areas and copy are to be confirmed as sites are signed. */
 export const destinations: Destination[] = [

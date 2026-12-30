@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { m } from 'framer-motion'
 import { ArrowRight, CalendarHeart, KeyRound, MapPin, ShieldCheck, Wallet } from 'lucide-react'
 import { brand } from '@/config/brand'
 import { bookingConfig } from '@/config/booking'
@@ -11,7 +10,6 @@ import { useSeo } from '@/hooks/useSeo'
 import { formatPrice } from '@/lib/format'
 import { eventService } from '@/services/eventService'
 import { propertyService } from '@/services/propertyService'
-import { SearchBar } from '@/components/booking/SearchBar'
 import { EventCard } from '@/components/cards/EventCard'
 import { RoomCard } from '@/components/cards/RoomCard'
 import { AmenityItem } from '@/components/ui/AmenityItem'
@@ -20,53 +18,10 @@ import { ErrorState, LoadingState } from '@/components/ui/Feedback'
 import { Img } from '@/components/ui/Img'
 import { Reveal, Stagger, StaggerItem } from '@/components/ui/Motion'
 import { SectionHeading } from '@/components/ui/Typography'
-import { carousel, coverSizes } from '@/lib/styles'
+import { carousel } from '@/lib/styles'
+import { HomeHero } from '@/components/sections/HomeHero'
 import { LocationPanels } from '@/components/sections/LocationPanels'
 import { CommunitySection, CTASection, ViewAllLink } from '@/components/sections/Sections'
-
-const ease = [0.22, 1, 0.36, 1] as const
-
-function Hero() {
-  const [a, b, c] = brand.heroLine
-  // z-10: the search popovers overhang the next section and must paint above it.
-  return (
-    <section className="on-dark relative isolate z-10 bg-ink text-white" aria-labelledby="hero-heading">
-      <div className="absolute inset-0 -z-10 overflow-hidden">
-        <m.div className="size-full" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 1.6, ease }}>
-          <Img image={media.hero} priority width={2000} sizes={coverSizes.hero} className="object-[42%_70%]" />
-        </m.div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/45" aria-hidden />
-      </div>
-
-      <div className="container-page flex min-h-[640px] flex-col justify-end pt-[calc(var(--nav-h)+3rem)] pb-36 sm:min-h-[720px] md:pb-40 lg:min-h-[min(92vh,860px)]">
-        <m.p className="eyebrow-light mb-5 inline-flex items-center gap-2" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease, delay: 0.1 }}>
-          Social hostel · Now open in Coimbatore
-        </m.p>
-        <h1 id="hero-heading" className="max-w-4xl text-[3.4rem] leading-[0.92] font-semibold tracking-[-0.035em] text-white sm:text-7xl lg:text-[6.5rem]">
-          {[a, b].map((word, i) => (
-            <m.span key={word} className="inline-block pr-[0.25em]" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease, delay: 0.2 + i * 0.1 }}>
-              {word}
-            </m.span>
-          ))}
-          <m.span className="serif-accent inline-block text-accent" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease, delay: 0.4 }}>
-            {c}
-          </m.span>
-        </h1>
-        <m.p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease, delay: 0.55 }}>
-          Clean beds, good showers and a lounge full of people worth meeting. {brand.name} is a social hostel for backpackers, students and remote workers who don’t want to travel alone.
-        </m.p>
-      </div>
-
-      <div className="container-page relative z-10 -mt-28 -mb-10 md:-mt-24 md:-mb-9">
-        <m.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease, delay: 0.7 }} className="text-ink">
-          <SearchBar />
-        </m.div>
-      </div>
-      {/* White band starts at the panel midline, so the search panel straddles the photo edge. */}
-      <div className="h-20 bg-paper md:h-16" aria-hidden />
-    </section>
-  )
-}
 
 function TrustStrip({ fromPrice }: { fromPrice?: number }) {
   const freeWindow = bookingConfig.cancellation.tiers[0].window.replace(/^More than/, 'Up to')
@@ -77,7 +32,7 @@ function TrustStrip({ fromPrice }: { fromPrice?: number }) {
     { icon: KeyRound, title: 'Women-only dorm', text: '6 beds with key-card access' },
   ]
   return (
-    <section aria-label={`Why stay at ${brand.name}`} className="container-page pt-4 pb-2 md:pt-6">
+    <section aria-label={`Why stay at ${brand.name}`} className="container-page pt-6 pb-2 md:pt-10">
       <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-0 md:divide-x md:divide-line md:rounded-2xl md:border md:border-line">
         {items.map(({ icon: Icon, title, text }) => (
           <li key={title} className="flex flex-col gap-2.5 rounded-2xl border border-line p-3.5 sm:flex-row sm:items-start sm:gap-3 md:rounded-none md:border-0 md:px-6 md:py-5">
@@ -337,7 +292,7 @@ export default function HomePage() {
   const fromPrice = rooms ? Math.min(...rooms.map((r) => r.price.amount)) : undefined
   return (
     <>
-      <Hero />
+      <HomeHero />
       <TrustStrip fromPrice={fromPrice} />
       <LocationsSection fromPrice={fromPrice} />
       <PropertyIntro />

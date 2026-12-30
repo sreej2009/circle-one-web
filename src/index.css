@@ -56,6 +56,12 @@
   --animate-sheet-right: sheet-right 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-pop-in: pop-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
 
+  --animate-hero-progress: hero-progress 6s linear both; /* matches SLIDE_MS in HomeHero */
+
+  @keyframes hero-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
   @keyframes fade-in {
     from { opacity: 0; }
     to { opacity: 1; }
